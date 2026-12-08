@@ -47,6 +47,12 @@ Claude Code) и инженеров-подрядчиков, и **проверят
 Запуск: `make download-models && make convert && make benchmark` / `cd quantization && make demo` / `cd distillation && make demo`.
 
 ### C. VLM и мультимодальные ассистенты
+
+**Пример для технического собеседования.** SmolVLM описывает покрытие
+эскимо на контрольном изображении. Ответ можно сверить с известным
+положением светлого участка, а время генерации повторно измерить на CPU
+или CUDA. [Кадр, методика и команда запуска](case-studies/ice-cream/CAPTION.md)
+
 Для вакансий: ML-инженер LLM/VLM, разработчик AI-ассистентов,
 multimodal RAG.
 

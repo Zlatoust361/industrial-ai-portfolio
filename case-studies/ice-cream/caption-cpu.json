@@ -1,0 +1,37 @@
+{
+  "image": "glaze-sample.png",
+  "image_sha256": "0be156bd418f4232d14e637460fe5a823a9f11140ea06234350f012b4b3220c4",
+  "width": 240,
+  "height": 240,
+  "model_source": "local snapshot",
+  "revision": null,
+  "weights_sha256": "74dea5904032e5ae99a2e0eef5179e6ac0f1dedc3ab0c7c2a5d4d387c843203e",
+  "prompt": "Describe the coating of this ice cream bar in one short sentence. Mention the location of any exposed filling. If unsure, say unsure.",
+  "max_new_tokens": 32,
+  "seed": 42,
+  "device": "cpu",
+  "processor": "AMD64 Family 23 Model 24 Stepping 1, AuthenticAMD",
+  "precision": "torch.float32",
+  "threads": 2,
+  "python": "3.13.12",
+  "torch": "2.15.0+cpu",
+  "transformers": "4.57.6",
+  "warmup_runs": 1,
+  "load_s": 11.712,
+  "rss_after_runs_mib": 1369.6,
+  "median_ms": 96173.5,
+  "samples": [
+    {
+      "latency_ms": 112171.16,
+      "caption": "Brown."
+    },
+    {
+      "latency_ms": 96173.5,
+      "caption": "Brown."
+    },
+    {
+      "latency_ms": 95350.45,
+      "caption": "Brown."
+    }
+  ]
+}
