@@ -115,5 +115,7 @@ def generate_caption_text(
 
     with torch.no_grad():
         output_ids = loader.model.generate(**inputs, max_new_tokens=max_new_tokens)
-    text = loader.processor.batch_decode(output_ids, skip_special_tokens=True)[0]
+    # Decoder-only SmolVLM returns the prompt followed by generated tokens.
+    generated_ids = output_ids[:, inputs["input_ids"].shape[1]:]
+    text = loader.processor.batch_decode(generated_ids, skip_special_tokens=True)[0]
     return text.strip()

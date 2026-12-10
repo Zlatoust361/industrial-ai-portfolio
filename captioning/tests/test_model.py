@@ -68,3 +68,22 @@ def test_unload_clears_loaded_state() -> None:
 
     loader.unload()
     assert not loader.is_loaded
+
+
+def test_caption_contains_only_the_generated_answer():
+    from unittest.mock import Mock
+
+    import torch
+    from PIL import Image
+    from transformers import BatchEncoding
+
+    from captioning.model import generate_caption_text
+
+    loader = CaptioningLoader(_model_section(), MemorySection(2048, 8192))
+    loader._processor = Mock()
+    loader._processor.return_value = BatchEncoding({"input_ids": torch.tensor([[10, 11, 12]])})
+    loader._model = Mock()
+    loader._model.generate.return_value = torch.tensor([[10, 11, 12, 41, 42]])
+    loader._processor.batch_decode.side_effect = lambda ids, **_: [str(ids.tolist())]
+    answer = generate_caption_text(loader, Image.new("RGB", (4, 4)), "Inspect the coating")
+    assert answer == "[[41, 42]]"

@@ -12,16 +12,17 @@
 | Здесь | Откуда | Кто владеет |
 |---|---|---|
 | `assistant/ … tracking/`, `src/`, `config/`, `k3s/`, `ros2_ws/`, `docs/` — каталоги целиком | тот же путь в `vlm-course` | источник |
-| `scripts/*.py`, `tests/*.py` — **пофайлово** (в источнике их больше) | тот же путь | источник |
+| Скрипты и тесты, перечисленные в манифесте | тот же путь | источник |
+| `scripts/benchmark_caption.py` и `case-studies/ice-cream/` | демонстрация и результаты проверки | портфолио |
 | `requirements*.txt`, `Dockerfile.jetson`, `docker-compose.jetson.yml` | тот же путь | источник |
 | `README.md`, `HONESTY.md`, `Makefile`, `pyproject.toml`, `requirements-ci-core.txt`, `.github/`, `LICENSE`, `.portfolio/`, `UPDATING.md` | — | портфолио |
 
 Полный список — [`.portfolio/manifest.yaml`](.portfolio/manifest.yaml).
 Файл зеркалится, но правится здесь → он в секции `patched` манифеста:
 `sync` его не перезапишет, но будет напоминать, что правку надо вернуть
-в источник. Сейчас там один файл
-(`quantization/tests/test_script_02_export_onnx.py`, `importorskip("torch")`,
-03.11.2026) — вернуть в `vlm-course` и убрать из `patched`.
+в источник. Сейчас это тест экспорта ONNX и исправление декодирования
+SmolVLM с регрессионным тестом. После переноса соответствующей правки
+в `vlm-course` её пути можно убрать из `patched`.
 
 ## Триггеры обновления
 

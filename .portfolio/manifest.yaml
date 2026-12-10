@@ -82,6 +82,8 @@ mirror:
 # Зеркалируемые файлы, которые портфолио правит у себя. sync их не трогает,
 # но показывает расхождение — правку надо вернуть в источник и убрать отсюда.
 patched:
+  - captioning/model.py  # Decode only generated tokens; port back to vlm-course.
+  - captioning/tests/test_model.py  # Regression test for prompt echo.
   - quantization/tests/test_script_02_export_onnx.py   # pytest.importorskip("torch"), 2026-11-03
 
 # Принадлежит только портфолио (sync не касается): README.md, HONESTY.md,
